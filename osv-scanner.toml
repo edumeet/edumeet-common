@@ -5,36 +5,30 @@
 # server and media node install it from git and resolve its dependencies with
 # their own lockfiles.
 #
-# glob, minimatch and tar below come only from lint, test and install tooling:
-# typescript-eslint, and node-gyp, which Yarn adds to fsevents (via jest's
-# jest-haste-map). fsevents is macOS-only, so a Linux install has neither
-# node-gyp nor its glob, minimatch and tar.
+# minimatch below comes only from lint tooling (typescript-eslint), which only
+# matches patterns from our own config and source tree.
 
 [[IgnoredVulns]]
 id = "GHSA-g3hv-75wg-m249"
 # minimatch DoS. Fixed only in minimatch 11, a new major that typescript-eslint
-# 6 and glob 13 (node-gyp's cacache) do not accept.
+# 6 (minimatch 9) does not accept.
 ignoreUntil = 2027-03-02
-reason = "minimatch fix needs major 11, not yet accepted by typescript-eslint 6 or glob 13; only reached via lint tooling and the macOS-only fsevents at install time."
+reason = "minimatch fix needs major 11, not yet accepted by typescript-eslint 6; only reached via lint tooling matching our own patterns."
 
 [[IgnoredVulns]]
 id = "GHSA-c859-jr93-m5j4"
 # minimatch.escape() output matches more or less than the literal input. Fixed
 # only in minimatch 11.0.8. Same users as GHSA-g3hv above.
 ignoreUntil = 2027-03-02
-reason = "minimatch fix needs major 11, not yet accepted by typescript-eslint 6 or glob 13; only reached via lint tooling and the macOS-only fsevents at install time."
-
-[[IgnoredVulns]]
-id = "GHSA-qxr8-q827-836c"
-# glob ignore patterns without the brace limit. Fixed only in glob 14, a new
-# major. Reached only via node-gyp > make-fetch-happen > cacache.
-ignoreUntil = 2027-03-02
-reason = "glob fix needs major 14, not yet accepted by node-gyp's cacache; only reached via the macOS-only fsevents at install time."
+reason = "minimatch fix needs major 11, not yet accepted by typescript-eslint 6; only reached via lint tooling matching our own patterns."
 
 # node-tar advisories fixed only in tar 8. tar 8 is a new API (no callbacks or
-# Node streams), and node-gyp (also 13.1.0) asks for tar ^7.5.7. Even on macOS
-# node-gyp only unpacks the Node.js headers from nodejs.org, at install time,
-# when building from source. Re-check when node-gyp moves to tar 8.
+# Node streams), and node-gyp, also the latest 13.1.0, asks for tar ^7.5.7.
+# tar is in the lockfile only through node-gyp, which Yarn adds to fsevents
+# (via jest's jest-haste-map). fsevents is macOS-only, so a Linux install has
+# neither node-gyp nor tar. Even on macOS node-gyp only unpacks the Node.js
+# headers from nodejs.org, at install time, when building from source.
+# Re-check when node-gyp moves to tar 8.
 
 [[IgnoredVulns]]
 id = "GHSA-25mm-r35j-6hgm"
