@@ -31,7 +31,8 @@
 		"ts-jest": "^29.4.15"
 	},
 	"resolutions": {
-		"minimatch@9.0.3": "9.0.9"
+		"minimatch@9.0.3": "9.0.9",
+		"ws@npm:~8.21.0": "npm:^8.23.1"
 	},
 	"packageManager": "yarn@4.13.0"
 }
